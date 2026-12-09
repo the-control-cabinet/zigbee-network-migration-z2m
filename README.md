@@ -9,6 +9,8 @@
 ![Status](https://img.shields.io/badge/Status-Live-brightgreen)
 
 > **The short version:** the Zigbee network (**93 devices**) moved from ZHA to **Zigbee2MQTT**, publishing every device onto the **Mosquitto** MQTT broker that later also carried the RAMSES-II, rtl_433 and BLE-scanner traffic. Every device was re-paired. The mesh was then tuned using Z2M's network map and link-quality figures: mains-powered plugs as routers, power-cycling routers that held poor routes, and keeping the coordinator away from USB 3 interference. The channel (11) was checked against the Wi-Fi APs. Faults found in service included onboarding failures, sensors over-reporting, and **availability noise firing automations**.
+>
+> **Where it stands (9 Dec 2026):** live: 93 devices on Zigbee2MQTT; plugs are the mesh backbone; lesson (Dec): a lost confirmation leaves a stale state, so automations read the real state back before retrying.
 
 **Portfolio position:** Field level · wireless field network commissioning. The equivalent of commissioning a wireless BMS sensor network or a Zigbee/EnOcean lighting system. Related: [HA integration schedule](https://github.com/the-control-cabinet/home-assistant-integration-schedule) · [BLE presence network](https://github.com/the-control-cabinet/esp32-ble-presence-network)
 

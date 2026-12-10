@@ -10,7 +10,7 @@
 
 > **The short version:** the Zigbee network (**93 devices**) moved from ZHA to **Zigbee2MQTT**, publishing every device onto the **Mosquitto** MQTT broker that later also carried the RAMSES-II, rtl_433 and BLE-scanner traffic. Every device was re-paired. The mesh was then tuned using Z2M's network map and link-quality figures: mains-powered plugs as routers, power-cycling routers that held poor routes, and keeping the coordinator away from USB 3 interference. The channel (11) was checked against the Wi-Fi APs. Faults found in service included onboarding failures, sensors over-reporting, and **availability noise firing automations**.
 >
-> **Where it stands (9 Dec 2026):** live: 93 devices on Zigbee2MQTT; plugs are the mesh backbone; lesson (Dec): a lost confirmation leaves a stale state, so automations read the real state back before retrying.
+> **Where it stands (10 Dec 2026):** live: 93 devices on Zigbee2MQTT; plugs are the mesh backbone; lessons (Dec): a lost confirmation leaves a stale state, so automations read the real state back; a report-on-change sensor looks `unknown` after a restart while alive, so watch its last seen.
 
 **Portfolio position:** Field level · wireless field network commissioning. The equivalent of commissioning a wireless BMS sensor network or a Zigbee/EnOcean lighting system. Related: [HA integration schedule](https://github.com/the-control-cabinet/home-assistant-integration-schedule) · [BLE presence network](https://github.com/the-control-cabinet/esp32-ble-presence-network)
 
@@ -87,6 +87,7 @@ Data: [data/device-types.csv](data/device-types.csv). **93 Zigbee devices** in t
 | 4 | Sensor flooding updates | CO2/VOC sensor reporting continuously | `throttle: 60` | Rate-limit chatty field devices |
 | 5 | Weak links in parts of the house | Poor routes and coordinator RF noise | Router power-cycling; USB extension | Commission the mesh, don't just pair it |
 | 6 | Unidentified device on the network | An unknown device found in the inventory | Identified and named | Keep a device register |
+| 7 | Leak sensors `unknown` for two days after a restart (10 Dec) | The Sonoff SNZB-05P sends `water_leak` only when it changes; its check-ins carry battery, link quality and last seen only. Home Assistant also doesn't record an MQTT value that hasn't changed, so the check-ins were invisible | Last seen taken straight from the MQTT topic (trigger-based template sensors) with a 25 h silence alarm ([layered-leak-detection](https://github.com/the-control-cabinet/layered-leak-detection)) | Alarm on silence, not on an unknown value; Z2M's last seen is the truth |
 
 ## 7. Roadmap
 - [ ] Remove the leftover ZHA integration entry.
